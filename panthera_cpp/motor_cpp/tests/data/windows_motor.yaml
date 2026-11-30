@@ -1,0 +1,29 @@
+robot:
+  robot_name: "Windows test robot"
+  Serial_Type: "COM"
+  Serial_Ports: ["COM5", "COM6"]
+  Seial_baudrate: 4000000
+  motor_timeout_ms: 100
+  CANboard_num: 1
+  canport_error_output_flag: false
+  board_special_flag: false
+  exit_motor_brake_flag: false
+  CANboard:
+    CANboard_1:
+      CANport_num: 1
+      CANport:
+        CANport_1:
+          serial_id: 1
+          motor_num: 1
+          motor:
+            motor_1:
+              type: "HT"
+              id: 1
+              name: "joint1"
+              num: 1
+              pos_limit_enable: true
+              pos_upper: 3.14
+              pos_lower: -3.14
+              tor_limit_enable: true
+              tor_upper: 10.0
+              tor_lower: -10.0

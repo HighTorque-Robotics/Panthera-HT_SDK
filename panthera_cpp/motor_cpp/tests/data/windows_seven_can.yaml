@@ -1,0 +1,35 @@
+robot:
+  robot_name: "Windows seven-CAN test robot"
+  Serial_Type: "COM"
+  Serial_Ports: ["COM5", "COM6", "COM7", "COM8", "COM9", "COM10", "COM11"]
+  Seial_baudrate: 4000000
+  motor_timeout_ms: 100
+  CANboard_num: 1
+  canport_error_output_flag: false
+  board_special_flag: false
+  exit_motor_brake_flag: false
+  CANboard:
+    CANboard_1:
+      CANport_num: 7
+      CANport:
+        CANport_1:
+          serial_id: 1
+          motor_num: 0
+        CANport_2:
+          serial_id: 2
+          motor_num: 0
+        CANport_3:
+          serial_id: 3
+          motor_num: 0
+        CANport_4:
+          serial_id: 4
+          motor_num: 0
+        CANport_5:
+          serial_id: 5
+          motor_num: 0
+        CANport_6:
+          serial_id: 6
+          motor_num: 0
+        CANport_7:
+          serial_id: 7
+          motor_num: 0

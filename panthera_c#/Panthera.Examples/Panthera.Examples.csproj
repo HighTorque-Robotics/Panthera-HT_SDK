@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><PlatformTarget>x64</PlatformTarget>
+    <StartupObject Condition="'$(Example)' == ''">Panthera.Examples.Program</StartupObject>
+    <StartupObject Condition="'$(Example)' != ''">Panthera.Examples.Example_$(Example)</StartupObject>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Panthera.SDK/Panthera.SDK.csproj" /></ItemGroup>
+  <PropertyGroup>
+    <RuntimeSource>$(MSBuildThisFileDirectory)../../dist/csharp/Panthera-CSharp-Windows-x64</RuntimeSource>
+  </PropertyGroup>
+  <!-- 使源码项目也可以直接 dotnet run；原生依赖由 build.ps1 生成。 -->
+  <Target Name="StageNativeRuntime" AfterTargets="Build" Condition="Exists('$(RuntimeSource)/native-files.txt')">
+    <ReadLinesFromFile File="$(RuntimeSource)/native-files.txt">
+      <Output TaskParameter="Lines" ItemName="NativeFileName" />
+    </ReadLinesFromFile>
+    <Copy SourceFiles="@(NativeFileName->'$(RuntimeSource)/%(Identity)')" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <RobotConfig Include="$(RuntimeSource)/robot_param/**/*" />
+      <RobotUrdf Include="$(RuntimeSource)/Panthera-HT_description/urdf/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(RobotConfig)" DestinationFiles="@(RobotConfig->'$(OutDir)robot_param/%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(RobotUrdf)" DestinationFolder="$(OutDir)Panthera-HT_description/urdf" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <None Include="../../panthera_cpp/robot_cpp/example/trajectory_studio.html" Link="trajectory_studio.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

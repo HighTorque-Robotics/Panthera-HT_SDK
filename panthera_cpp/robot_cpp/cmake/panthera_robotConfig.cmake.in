@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(hightorque_robot REQUIRED)
+find_dependency(yaml-cpp REQUIRED)
+find_dependency(pinocchio REQUIRED)
+
+include("${CMAKE_CURRENT_LIST_DIR}/panthera_robotTargets.cmake")
+check_required_components(panthera_robot)

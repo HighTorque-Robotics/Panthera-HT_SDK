@@ -1,0 +1,16 @@
+# 构建目录
+build/
+*/build/
+/build-*/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# Generated Windows distribution bundles and packaging metadata
+/dist/
+*.egg-info/
+/.runtime/
+
+# Local Python interpreter selection
+panthera_python/.environment-path

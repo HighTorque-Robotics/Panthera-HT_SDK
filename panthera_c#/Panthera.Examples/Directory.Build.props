@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- 每个 Main 使用独立缓存，避免切换例程后运行到旧的入口。 -->
+    <ExampleBuildKey Condition="'$(Example)' == ''">launcher</ExampleBuildKey>
+    <ExampleBuildKey Condition="'$(Example)' != ''">$(Example)</ExampleBuildKey>
+    <BaseIntermediateOutputPath>obj/$(ExampleBuildKey)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin/$(ExampleBuildKey)/</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>
