@@ -32,6 +32,20 @@ Panthera-HT_SDK/
 
 ---
 
+## 🖥️ 平台与分支
+
+本仓库按操作系统维护不同分支，请根据使用平台选择对应版本：
+
+| 平台 | 分支 | 说明 |
+|------|------|------|
+| Ubuntu | [`main`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/main) | 主分支，提供 Ubuntu 版本的 SDK。 |
+| Windows | [`Windows`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/Windows) | Windows 平台版本。 |
+| macOS | [`macOS`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/macOS) | macOS 平台版本。 |
+
+Windows 和 macOS 用户可进入对应分支，按照该分支的 README 安装和使用。
+
+---
+
 ## 📦 安装
 
 详细的安装说明请参考各语言目录下的 README：
@@ -134,6 +148,20 @@ Panthera-HT_SDK/
 ├── LICENSE                    # MIT License
 └── README.md                  # This file
 ```
+
+---
+
+## 🖥️ Platforms and Branches
+
+This repository maintains separate branches for each operating system. Choose the branch for your platform:
+
+| Platform | Branch | Description |
+|----------|--------|-------------|
+| Ubuntu | [`main`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/main) | Main branch containing the Ubuntu version of the SDK. |
+| Windows | [`Windows`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/Windows) | Windows version. |
+| macOS | [`macOS`](https://github.com/HighTorque-Robotics/Panthera-HT_SDK/tree/macOS) | macOS version. |
+
+Windows and macOS users should open the corresponding branch and follow its README for installation and usage.
 
 ---
 
